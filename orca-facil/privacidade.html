@@ -31,6 +31,7 @@
 <tr><td>Dados da sua empresa</td><td>Nome, CPF/CNPJ, telefone, e-mail, cidade, chave Pix, logo</td><td>Montar o cabeçalho dos orçamentos em PDF</td></tr>
 <tr><td>Dados dos seus clientes</td><td>Nome, telefone, e-mail, endereço</td><td>Preencher os orçamentos que você cria</td></tr>
 <tr><td>Orçamentos e catálogo</td><td>Itens, quantidades, valores, status, condições</td><td>Funcionamento do app e seu histórico</td></tr>
+<tr><td>Áudio do orçamento por voz (só se você usar)</td><td>A sua gravação, que pode conter nomes, telefones, serviços e valores. Junto com ela vão os nomes dos seus clientes e os itens e preços do seu catálogo</td><td>Transformar o que você falou em um orçamento pronto para conferir</td></tr>
 <tr><td>Conta Google (só se você ativar o backup)</td><td>Nome, e-mail e um identificador da conta</td><td>Identificar você e guardar o backup na sua conta</td></tr>
 <tr><td>Dados de uso</td><td>Ações no app (ex.: orçamento criado, PDF enviado), modelo do aparelho, versão do Android, identificador do app</td><td>Entender como o app é usado e melhorá-lo</td></tr>
 <tr><td>Relatórios de falhas</td><td>Informações técnicas sobre erros e travamentos</td><td>Corrigir problemas</td></tr>
@@ -38,6 +39,7 @@
 </table>
 </div>
 
+<p>O microfone só é usado quando você abre a tela "Orçamento por voz" e toca para gravar. O app pede a sua permissão antes da primeira gravação, e você pode negar ou retirar essa permissão nas configurações do Android. Sem ela, o resto do app funciona normalmente.</p>
 <p>Os dados de uso não incluem o conteúdo dos seus orçamentos, os nomes dos seus clientes nem os valores exatos. Usamos apenas faixas de valor.</p>
 <p>Você é responsável pelos dados dos seus clientes que cadastra no app e deve usá-los apenas para fins legítimos do seu trabalho.</p>
 
@@ -45,6 +47,8 @@
 <p>Os dados ficam principalmente no seu celular. Se você ativar o backup na nuvem, uma cópia fica guardada na sua conta, nos serviços do Google Firebase (Firebase Authentication e Cloud Firestore). Cada conta só acessa os próprios dados.</p>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Firestore, Analytics e Crashlytics): armazena o backup e recebe os dados de uso e de falhas. Os servidores podem ficar fora do Brasil, com as garantias previstas pela LGPD para transferência internacional.</li>
+<li><strong>Google Gemini</strong> (por meio do Firebase AI Logic): recebe o áudio do orçamento por voz, a lista de nomes dos seus clientes e o seu catálogo, só para montar o orçamento. Usamos o serviço pago do Gemini, cujos termos proíbem o Google de usar esse conteúdo para treinar ou melhorar os seus produtos. O Google guarda o conteúdo por tempo limitado, apenas para prevenir abusos e cumprir obrigações legais.</li>
+<li><strong>Firebase App Check</strong> (com o Google Play Integrity): confirma que o pedido vem do app original instalado pela Play Store, para impedir uso indevido do orçamento por voz.</li>
 <li><strong>Backup do Android</strong>: se estiver ativado no seu celular, o próprio Android também pode guardar os dados do app na sua conta Google.</li>
 <li><strong>WhatsApp e outros apps</strong>: o PDF só é enviado quando você toca em enviar e escolhe o destino.</li>
 </ul>
@@ -55,6 +59,7 @@
 <ul>
 <li><strong>No celular</strong>: desinstalar o app ou limpar os dados dele apaga tudo o que está no aparelho.</li>
 <li><strong>Na nuvem</strong>: você pode pedir a exclusão da sua conta e de todo o backup pelo e-mail de contato abaixo. A exclusão é feita em até 15 dias. Veja os passos em <a href="/orca-facil/excluir-conta.html">Excluir conta e dados</a>.</li>
+<li><strong>Áudio do orçamento por voz</strong>: o Orça Fácil não guarda o áudio. O arquivo é apagado do celular logo depois que o orçamento é montado, e não vai para o backup. Do lado do Google, vale o prazo limitado descrito acima.</li>
 <li><strong>Dados de uso e falhas</strong>: o Firebase os guarda por até 14 meses (dados de uso) e 90 dias (relatórios de falhas).</li>
 </ul>
 
